@@ -81,7 +81,7 @@ setup_environment() {
 	EVENTGRID_EVENT_TYPES="CircuitBreakerOpened CircuitBreakerError RetryExhausted"
 
 	# Event Grid
-	STORAGE_ACCOUNT="${USERID}storage"
+	STORAGE_ACCOUNT="${USERID}storage19701205"
 	DEAD_LETTER="${USERID}deadletter"
 
 	# Event Grid IPs(PROXY_IP:nginx server, ASYNC_PUBIP:async서비스 L/B IP)
