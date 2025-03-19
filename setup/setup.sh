@@ -85,8 +85,8 @@ setup_environment() {
 	DEAD_LETTER="${USERID}deadletter"
 
 	# Event Grid IPs(PROXY_IP:nginx server, ASYNC_PUBIP:async서비스 L/B IP)
-	PROXY_IP="20.41.83.72"
-	ASYNC_PUBIP="20.249.112.137"
+	PROXY_IP="52.231.104.217"
+	ASYNC_PUBIP="20.214.193.156"
 	SUB_ENDPOINT="https://${USERID}.resilience.${PROXY_IP}.nip.io/api/events/point"
 
 	LOG_FILE="deployment_${NAME}.log"
