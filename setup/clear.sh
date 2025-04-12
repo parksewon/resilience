@@ -1,6 +1,6 @@
 #!/bin/bash
 
-RESOURCE_GROUP="ictcoe-edu" #az group list -o table
+POSTFIX=01
 
 # ===========================================
 # 신뢰성 패턴 실습환경 정리 스크립트
@@ -32,6 +32,7 @@ fi
 # 환경 변수 설정
 NAME="${1}-resilience"
 NAMESPACE="${NAME}-ns"
+RESOURCE_GROUP="rg-digitalgarage-${POSTFIX}"
 GATEWAY_TOPIC="$NAME-gateway-topic"
 
 # 리소스 삭제 전 확인

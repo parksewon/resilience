@@ -1,6 +1,6 @@
 #!/bin/bash
 
-RESOURCE_GROUP="ictcoe-edu" #az group list -o table
+POSTFIX=01
 
 # ===========================================
 # 신뢰성 패턴 실습환경 구성 스크립트
@@ -51,8 +51,11 @@ setup_environment() {
 	NAME="${USERID}-resilience"
 	NAMESPACE="${NAME}-ns"
 	LOCATION="koreacentral"
-	AKS_NAME="${USERID}-aks"
-	ACR_NAME="${USERID}cr"
+	
+	# POSTFIX를 사용한 환경 변수 설정
+	RESOURCE_GROUP="rg-digitalgarage-${POSTFIX}"
+	AKS_NAME="aks-digitalgarage-${POSTFIX}"
+	ACR_NAME="acrdigitalgarage${POSTFIX}"
 
 	# MongoDB 설정
 	MONGODB_HOST="mongodb-async"
@@ -471,7 +474,7 @@ EOF
 	cd "${service_name}"
 	az acr build \
 		--registry $ACR_NAME \
-		--image "membership/${service_name}:v1" \
+		--image "membership-${USERID}/${service_name}:v1" \
 		--file Dockerfile \
 		.
 	cd ..
@@ -530,7 +533,7 @@ spec:
     spec:
       containers:
       - name: $service_name
-        image: ${ACR_NAME}.azurecr.io/membership/${image_name}:v1
+        image: ${ACR_NAME}.azurecr.io/membership-${USERID}/${image_name}:v1
         imagePullPolicy: Always
         ports:
         - containerPort: $port
@@ -718,3 +721,4 @@ main() {
 
 # 스크립트 시작
 main "$@"
+
