@@ -89,7 +89,7 @@ setup_environment() {
 
 	# Event Grid IPs(PROXY_IP:nginx server, ASYNC_PUBIP:async서비스 L/B IP)
 	PROXY_IP="4.230.36.196"
-	ASYNC_PUBIP="20.249.161.126"
+	ASYNC_PUBIP="20.249.168.152"
 	SUB_ENDPOINT="https://${USERID}.resilience.${PROXY_IP}.nip.io/api/events/point"
 
 	LOG_FILE="deployment_${NAME}.log"
@@ -350,7 +350,7 @@ spec:
 EOF
 }
 
-//service배포에 필요한 configmap과 secret 생성  
+#service배포에 필요한 configmap과 secret 생성  
 deploy_cm_secret() {
 	local port=$1
 
